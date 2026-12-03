@@ -11,8 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SonFire03/SonFire-Weather/releases/tag/v0.4.0-telephone"><strong>APK 0.4.0 du téléphone</strong></a>
-  · <a href="https://github.com/SonFire03/SonFire-Weather/releases/tag/v0.4.1-debug">APK de test 0.4.1</a>
+  <a href="https://github.com/SonFire03/SonFire-Weather/releases/tag/v0.4.1-debug"><strong>Télécharger l’APK de test 0.4.1</strong></a>
   · <a href="docs/guide.md">Guide technique</a>
 </p>
 
@@ -30,10 +29,9 @@
 | **Radar** | Animez les précipitations observées et vérifiez l’heure de la dernière image. Ce n’est pas une prévision de pluie. |
 | **Villes et widgets** | Gardez jusqu’à dix villes et affichez la météo voulue sur l’écran d’accueil. Les dernières prévisions sont mises en cache. |
 
-## Quelle APK choisir ?
+## APK de test
 
-- **[0.4.0 du téléphone](https://github.com/SonFire03/SonFire-Weather/releases/tag/v0.4.0-telephone)** : copie exacte de l’APK installée sur l’appareil de test, avec son empreinte SHA-256. Téléchargez l’APK jointe, pas l’archive de code générée par GitHub.
-- **[0.4.1 de test](https://github.com/SonFire03/SonFire-Weather/releases/tag/v0.4.1-debug)** : APK de débogage compilée depuis le code du dépôt. Les 36 tests unitaires Android passent, sans erreur lint. Cette APK n’a pas encore été testée sur téléphone.
+La [préversion 0.4.1](https://github.com/SonFire03/SonFire-Weather/releases/tag/v0.4.1-debug) contient l’APK de débogage pour Android 10 ou plus récent. Les 36 tests unitaires Android passent, sans erreur lint. L’APK n’a pas encore été testée sur téléphone.
 
 <details>
 <summary><strong>Compiler et tester</strong></summary>
