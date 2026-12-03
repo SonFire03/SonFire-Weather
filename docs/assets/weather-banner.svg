@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="280" viewBox="0 0 1000 280" role="img" aria-labelledby="title description">
+  <title id="title">SonFire Weather</title>
+  <desc id="description">Bannière météo nocturne avec orbites radar et courbe de température.</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#111833"/><stop offset="1" stop-color="#211c4b"/>
+    </linearGradient>
+    <linearGradient id="line" x2="1">
+      <stop stop-color="#5ee8d7"/><stop offset="1" stop-color="#c2acff"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#7b59cf" stop-opacity=".45"/><stop offset="1" stop-color="#7b59cf" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0H0V30" fill="none" stroke="#a9a8f4" stroke-opacity=".13"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1000" height="280" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path d="M0 0H1000V280H0Z" fill="url(#sky)"/>
+    <circle cx="820" cy="135" r="220" fill="url(#glow)"/>
+    <path d="M595 0H1000V280H595Z" fill="url(#grid)"/>
+    <g fill="none" stroke="#b1a3f6" stroke-opacity=".4">
+      <circle cx="800" cy="139" r="108"/><circle cx="800" cy="139" r="79"/>
+      <circle cx="800" cy="139" r="47"/>
+      <path d="M674 139H926m-126-126v252" stroke-dasharray="3 7"/>
+    </g>
+    <path d="M800 139V31a108 108 0 0 1 98 62Z" fill="#6aecd7" fill-opacity=".12"/>
+    <path d="M608 210h55q22 0 42-19t43-30q26-7 54-45t56-17q26 16 48-5l51-41" fill="none" stroke="url(#line)" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#78f4e3"><circle cx="608" cy="210" r="5"/><circle cx="957" cy="53" r="5"/></g>
+    <rect x="61" y="46" width="180" height="32" rx="16" fill="#252552" stroke="#8070bd"/>
+    <text x="77" y="67" font-family="system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#e1d8ff">SONFIRE / ANDROID</text>
+    <text x="59" y="154" font-family="system-ui,sans-serif" font-size="61" font-weight="750" fill="#f3f5ff">SonFire Weather</text>
+    <text x="63" y="195" font-family="system-ui,sans-serif" font-size="21" fill="#bdc7ed">Prévisions heure par heure · Radar de pluie</text>
+    <path d="M62 227h220" stroke="url(#line)" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,37 +1,55 @@
-# SonFire Weather
+<h1 align="center">SonFire Weather</h1>
 
-Application météo Android : prévisions par ville, courbes interactives et radar des précipitations observées.
-
-**Version 0.4.1 · Android 10+ · Kotlin / Jetpack Compose · Licence MIT**
-
-## De la prévision au radar
-
-1. Choisir une ville, par exemple Paris. Dans **Aujourd’hui**, toucher une heure de la courbe sur 24 heures pour comparer température, pluie prévue et risque de précipitations.
-2. Ouvrir **Radar** et animer l’historique. Vérifier l’heure de l’image chargée : l’app affiche **Image ancienne** si les données sont périmées.
-
-<p>
-  <img src="docs/captures/previsions-24h.png" alt="Courbe des prévisions horaires, avec température et onglets de précipitations." width="255">
-  <img src="docs/captures/radar-paris.png" alt="Radar de Paris avec avertissement Image ancienne et crédits visibles." width="255">
+<p align="center">
+  <img src="docs/assets/weather-banner.svg" alt="Bannière SonFire Weather : courbe météo et radar sur fond nocturne." width="960">
 </p>
 
-- **7 jours** : températures, conditions et risque de précipitations.
-- **Villes** : jusqu’à dix villes et consultation des dernières prévisions conservées en cas de panne réseau.
-- **Widgets** : ville fixe ou suivi de la ville active, présentation compacte et opacité configurable.
+<p align="center">
+  <strong>Consultez les prévisions heure par heure, puis passez au radar pour voir où il a plu.</strong>
+  <br>
+  Android 10+ · Kotlin / Jetpack Compose · <a href="LICENSE">Licence MIT</a>
+</p>
 
-## Construire
+<p align="center">
+  <a href="https://github.com/SonFire03/SonFire-Weather/releases/tag/v0.4.0-telephone"><strong>APK 0.4.0 du téléphone</strong></a>
+  · <a href="https://github.com/SonFire03/SonFire-Weather/releases/tag/v0.4.1-debug">APK de test 0.4.1</a>
+  · <a href="docs/guide.md">Guide technique</a>
+</p>
 
-JDK 17 et Android SDK 35. Les commandes ci-dessous construisent une APK de débogage, pas une release signée.
+## Aperçu
+
+<p align="center">
+  <img src="docs/captures/previsions-24h.png" alt="Courbe sur 24 heures avec température, pluie et risque de précipitations." width="250">
+  <img src="docs/captures/radar-paris.png" alt="Historique radar à Paris avec avertissement lorsque l’image n’est plus à jour." width="250">
+</p>
+
+| Vue | À quoi elle sert |
+| :--- | :--- |
+| **Aujourd’hui** | Touchez une heure sur la courbe pour voir la température, la pluie prévue ou le risque de précipitations. |
+| **7 jours** | Comparez les conditions et les températures des prochains jours. |
+| **Radar** | Animez les précipitations observées et vérifiez l’heure de la dernière image. Ce n’est pas une prévision de pluie. |
+| **Villes et widgets** | Gardez jusqu’à dix villes et affichez la météo voulue sur l’écran d’accueil. Les dernières prévisions sont mises en cache. |
+
+## Quelle APK choisir ?
+
+- **[0.4.0 du téléphone](https://github.com/SonFire03/SonFire-Weather/releases/tag/v0.4.0-telephone)** : copie exacte de l’APK installée sur l’appareil de test, avec son empreinte SHA-256. Téléchargez l’APK jointe, pas l’archive de code générée par GitHub.
+- **[0.4.1 de test](https://github.com/SonFire03/SonFire-Weather/releases/tag/v0.4.1-debug)** : APK de débogage compilée depuis le code du dépôt. Les 36 tests unitaires Android passent, sans erreur lint. Cette APK n’a pas encore été testée sur téléphone.
+
+<details>
+<summary><strong>Compiler et tester</strong></summary>
+
+JDK 17 et Android SDK 35. La commande produit une APK de débogage.
 
 ```sh
 ./gradlew testDebugUnitTest lintDebug assembleDebug
 ```
 
-**Vérifié en local :** 36 tests unitaires Android réussis, aucune erreur lint et APK debug compilée. Les accès réseau en direct et le widget sur appareil ne sont pas validés par ce test.
+[Architecture](docs/architecture.md) · [Tests](docs/testing.md) · [Guide technique et historique](docs/guide.md)
 
-## Données, confidentialité et crédits
+</details>
 
-- [Open-Meteo](https://open-meteo.com/en/terms) fournit les prévisions et le géocodage. Son API gratuite est réservée aux usages non commerciaux et soumise à ses conditions.
-- [RainViewer](https://www.rainviewer.com/api.html) fournit l’historique radar ; la carte utilise des tuiles [OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/). La météo radar présentée est observée, non prédite. Avant de distribuer une APK avec le radar actif, vérifier les conditions applicables de RainViewer.
-- L’application ne demande pas le GPS. Les villes et le cache restent sur le téléphone. Les requêtes HTTPS transmettent aux fournisseurs les informations nécessaires (ville, coordonnées choisies ou zone de carte, ainsi que l’adresse IP réseau).
+## Données et confidentialité
 
-[Guide et historique technique](docs/guide.md) · [Architecture](docs/architecture.md) · [Tests](docs/testing.md) · [Composants tiers](THIRD_PARTY_NOTICES.md) · [Licence](LICENSE)
+L’application ne demande pas l’accès au GPS. La liste des villes et le cache restent sur le téléphone. Les requêtes HTTPS transmettent aux fournisseurs les données nécessaires (ville, coordonnées choisies ou zone de carte) et l’adresse IP réseau.
+
+[Open-Meteo](https://open-meteo.com/en/terms) fournit les prévisions et le géocodage. [RainViewer](https://www.rainviewer.com/api.html) fournit l’historique radar, sur un fond [OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/). Les conditions de ces services sont distinctes de la [licence MIT](LICENSE) du code. Avant toute distribution publique, vérifier les conditions applicables, notamment celles du radar. [Composants tiers](THIRD_PARTY_NOTICES.md).
